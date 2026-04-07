@@ -3,32 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cards Flip Game</title>
+  <title>Memory Card Game</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Flip the Card</h1>
-  <div id="gameinfo">
-  <h2>Score: <span id="score">0</span></h2>
-  <h2>HighScore: <span id="Highscore">0</span></h2>
-  <h2>Time: <span id="timer">0</span></h2>
-  <h2>Moves: <span id="moves">0</span></h2>
-  </div>
-  
-  <div id="display">
-    <div id="leveldiv">
-      <button id="easy">Easy</button>
-      <button id="medium">Medium</button>
-      <button id="hard">Hard</button>
-      <button id="startGame">Start Game</button>
-    </div>
-    
-    <div id="gameboard" class="gameboard"></div>
-    
-  </div>
-  <button id="refreshbtn">Refresh</button>
-<script src="script.js"></script>
-</body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="title">🎮 Memory Card Game 🎮</h1>
+      <p class="subtitle">Test your memory and find all matching pairs!</p>
+    </header>
 
- 
+    <!-- Game Stats Dashboard -->
+    <div class="stats-dashboard">
+      <div class="stat-card">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">High Score</span>
+        <span class="stat-value" id="Highscore">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Time Remaining</span>
+        <span class="stat-value timer-display" id="timer">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Moves</span>
+        <span class="stat-value" id="moves">0</span>
+      </div>
+    </div>
+
+    <!-- Main Game Area -->
+    <div class="game-wrapper">
+      <!-- Side Panel -->
+      <div class="control-panel">
+        <h2>Difficulty Level</h2>
+        <div class="level-buttons">
+          <button class="level-btn easy-btn" id="easy">
+            <span>Easy</span>
+          </button>
+          <button class="level-btn medium-btn" id="medium">
+            <span>Medium</span>
+          </button>
+          <button class="level-btn hard-btn" id="hard">
+            <span>Hard</span>
+          </button>
+        </div>
+        <button class="start-game-btn" id="startGame">START GAME</button>
+        <button class="refresh-btn" id="refreshbtn">🔄 Restart</button>
+      </div>
+
+      <!-- Game Board -->
+      <div class="gameboard-container">
+        <div id="gameboard" class="gameboard"></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Made with ❤️ | Have fun playing!</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>

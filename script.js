@@ -321,3 +321,6 @@ hard.addEventListener("click", () => generateCards("hard"));
 //  REFRESH  
 refreshbtn.addEventListener("click", () => generateCards(currlevel));
 
+// Initialize with Easy level on page load
+generateCards("easy");
+

@@ -1,62 +1,296 @@
-
-#display {
-  display: flex;
-  flex-direction: row;   
-  gap: 30px;            
-  justify-content: center;
-  align-items: flex-start;  
-  margin-top: 50px;
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-#leveldiv {
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+  padding: 20px;
+}
+
+/* ============================================
+   CONTAINER & LAYOUT
+   ============================================ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   HEADER SECTION
+   ============================================ */
+.header {
+  text-align: center;
+  color: white;
+  margin-bottom: 40px;
+  animation: slideDown 0.6s ease-out;
+}
+
+.title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  font-weight: 300;
+  opacity: 0.95;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   STATS DASHBOARD
+   ============================================ */
+.stats-dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-bottom: 40px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.timer-display {
+  color: #e74c3c;
+  -webkit-text-fill-color: #e74c3c;
+  font-weight: 900;
+}
+
+/* ============================================
+   GAME WRAPPER & LAYOUT
+   ============================================ */
+.game-wrapper {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 30px;
+  margin-bottom: 40px;
+  animation: fadeIn 0.9s ease-out;
+}
+
+/* ============================================
+   CONTROL PANEL
+   ============================================ */
+.control-panel {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.control-panel h2 {
+  color: #333;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.level-buttons {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  margin-bottom: 20px;
 }
 
-button{
-  height: 40px;
-  width: 100px;
-  background-color:#47cae1;
-  color: black;
-  border: 1px solid black;
-  margin-top: 18px;
+.level-btn {
+  padding: 12px 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
 }
 
-#refreshbtn{
-  margin-left: 770px;
-  margin-top: 19px;
+.level-icon {
+  font-size: 1.3rem;
 }
 
+.easy-btn {
+  background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+}
 
+.easy-btn:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(86, 171, 47, 0.4);
+}
 
+.medium-btn {
+  background: linear-gradient(135deg, #f9a825 0%, #ffc107 100%);
+  color: #333;
+}
+
+.medium-btn:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(249, 168, 37, 0.4);
+}
+
+.hard-btn {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.hard-btn:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+}
+
+.start-game-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.start-game-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.start-game-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.refresh-btn {
+  width: 100%;
+  padding: 12px;
+  background: #ecf0f1;
+  color: #333;
+  border: 2px solid #bdc3c7;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.refresh-btn:hover {
+  background: #d5dbdb;
+  border-color: #95a5a6;
+}
+
+/* ============================================
+   GAMEBOARD CONTAINER
+   ============================================ */
+.gameboard-container {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 500px;
+  width: 100%;
+}
+
+/* ============================================
+   GAMEBOARD & CARDS
+   ============================================ */
 #gameboard {
-  width: 400px;
-  height: 400px;        
-  overflow-y: auto;      
   display: grid;
-  grid-template-columns: repeat(4, 1fr); 
-  gap: 10px;
-  align-content: start;
+  grid-template-columns: repeat(4, 100px);
+  gap: 15px;
+  width: fit-content;
 }
 
 .card {
-  width: 80px;
+  width: 100px;
   height: 100px;
-  background: #f0f0f0;
-  display: flex;
-  justify-content: center;
-  font-size: 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 12px;
   cursor: pointer;
-  transition: transform 0.2s;
+  perspective: 1000px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover:not(.matched) {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.card.matched {
+  cursor: default;
+  opacity: 0.5;
 }
 
 .card-inner {
   width: 100%;
   height: 100%;
   position: relative;
-  transition: transform 0.6s;
+  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .card.flipped .card-inner {
@@ -68,36 +302,168 @@ button{
   position: absolute;
   width: 100%;
   height: 100%;
-  backface-visibility: hidden;  
+  backface-visibility: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 2rem;
-  border: 1px solid #0a96af;
-  border-radius: 10px;
-}
-
-.card-back {
-  background: #0a96af;
-  color: white;
-  transform: rotateY(180deg);  
+  font-weight: bold;
+  border-radius: 12px;
 }
 
 .card-front {
-  background: #fff;
-  color: #0a96af;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 2.5rem;
+  z-index: 2;
+  left: 0;
+  top: 0;
 }
 
-#gameinfo{
-  display: flex;
-  justify-content: center;
-  gap: 40px;
-  margin-top: 20px;
-
+.card-back {
+  background: white;
+  color: #667eea;
+  font-size: 2rem;
+  font-weight: 900;
+  transform: rotateY(180deg);
+  border: 3px solid #667eea;
+  left: 0;
+  top: 0;
 }
 
-#gameinfo h2{
-  background: #0a96af;
+.card.matched .card-front {
+  background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+  animation: matchPulse 0.6s ease-out;
+}
+
+.card.matched .card-back {
+  border-color: #56ab2f;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes matchPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  text-align: center;
+  color: white;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .stats-dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .game-wrapper {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .control-panel {
+    position: static;
+  }
+
+  #gameboard {
+    grid-template-columns: repeat(3, 80px);
+    gap: 12px;
+  }
+
+  .card {
+    width: 80px;
+    height: 80px;
+  }
+
+  .gameboard-container {
+    min-height: 400px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .stat-card {
+    padding: 15px;
+  }
+
+  .stat-value {
+    font-size: 1.8rem;
+  }
+
+  #gameboard {
+    grid-template-columns: repeat(2, 70px);
+    gap: 10px;
+  }
+
+  .card {
+    width: 70px;
+    height: 70px;
+  }
+
+  .card-front {
+    font-size: 1.8rem;
+  }
+
+  .card-back {
+    font-size: 1.2rem;
+  }
+
+  .level-btn {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
   color: white;
   padding: 8px 15px;
   border-radius: 4px;
